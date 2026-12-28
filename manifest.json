@@ -1,0 +1,11 @@
+{
+  "name": "SK Recovery Pro",
+  "short_name": "SK Recovery",
+  "description": "Recovery Management System prototype",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#102b49",
+  "icons": []
+}
