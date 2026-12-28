@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b49">
-<meta name="description" content="SK Recovery Pro v1.1 - recovery workflow prototype">
+<meta name="description" content="SK Recovery Pro v1.2 - recovery workflow prototype">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="stylesheet" href="./style.css">
-<title>SK Recovery Pro v1.1</title>
+<title>SK Recovery Pro v1.2</title>
 </head>
 <body>
-<header class="topbar"><div class="brand-mark">SK</div><div class="brand-copy"><strong>SK Recovery Pro</strong><small>Recovery Management · v1.1</small></div><button class="icon-btn" id="lockInfo" aria-label="Security information">ⓘ</button></header>
+<header class="topbar"><div class="brand-mark">SK</div><div class="brand-copy"><strong>SK Recovery Pro</strong><small>Recovery Management · v1.2</small></div><button class="icon-btn" id="lockInfo" aria-label="Security information">ⓘ</button></header>
 <main class="page">
 <section class="view active" id="dashboardView">
- <div class="welcome"><div><p class="eyebrow">WORKSPACE</p><h1>Dashboard</h1><p class="muted" id="todayLabel"></p></div><span class="pill">VERSION 1.1</span></div>
+ <div class="welcome"><div><p class="eyebrow">WORKSPACE</p><h1>Dashboard</h1><p class="muted" id="todayLabel"></p></div><span class="pill">VERSION 1.2</span></div>
  <div class="stats-grid">
   <article class="stat-card"><span>Total customers</span><b id="statCustomers">0</b><small>Saved on this device</small></article>
   <article class="stat-card"><span>Total outstanding</span><b id="statOutstanding">₹0</b><small>Current balance</small></article>
@@ -36,12 +36,13 @@
  <button class="fab" data-action="new-customer" aria-label="Add customer">＋</button>
 </section>
 <section class="view" id="importView">
- <div class="page-heading"><p class="eyebrow">DATA INTAKE</p><h1>Import list</h1><p class="muted">Import a prepared CSV file and verify the data.</p></div>
+ <div class="page-heading"><p class="eyebrow">DATA INTAKE</p><h1>Import list</h1><p class="muted">Import PDF, photo or CSV reports and verify extracted data before saving.</p></div>
  <div class="notice warning"><b>Privacy reminder</b><p>This public GitHub Pages prototype is not approved for confidential bank data. Use dummy/sample records only. Do not upload real customer data.</p></div>
- <div class="panel upload-panel"><div class="upload-icon">⇧</div><h2>Select CSV file</h2><input type="file" id="sourceFile" accept=".csv,text/csv" class="file-input"><label for="sourceFile" class="primary-btn">Choose CSV file</label><p id="fileStatus" class="muted tiny">No file selected.</p></div>
- <div class="notice"><b>CSV fields</b><p>Use <code>overdueCount</code> for number of overdue instalments and <code>overdueAmount</code> for overdue rupees. Never put the rupee amount in overdueCount.</p></div>
+ <div class="panel upload-panel"><div class="upload-icon">⇧</div><h2>Select report (PDF / JPG / PNG / CSV)</h2><input type="file" id="sourceFile" accept=".csv,.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png,text/csv" class="file-input"><label for="sourceFile" class="primary-btn">Choose file</label><p id="fileStatus" class="muted tiny">No file selected.</p><div id="importProgressWrap" hidden><progress id="importProgress" max="100" value="0" style="width:100%"></progress><p id="importProgressText" class="muted tiny">Waiting…</p></div></div>
+ <div class="notice"><b>OCR note</b><p>PDF/photo text recognition uses PDF.js and Tesseract.js from CDN. Internet is required for OCR libraries and language data. Always verify OCR results in Preview before importing.</p></div>
  <div class="panel"><h2>CSV template</h2><code>loanType,accountNo,name,address,mobile,overdueCount,overdueAmount,installment,outstanding,dueDate,loanDate,agentName,agentCode</code><button class="secondary-btn full" id="downloadTemplate">Download CSV template</button></div>
- <button class="primary-btn full" id="importCsvBtn" disabled>Import selected CSV</button>
+ <div id="previewPanel" class="panel" hidden><h2>Import preview — verify and edit</h2><p id="previewSummary" class="muted tiny"></p><div class="table-wrap"><table><thead><tr><th>Loan</th><th>Account</th><th>Name</th><th>Mobile</th><th>Overdue</th><th>Overdue ₹</th><th>Outstanding ₹</th><th>Status</th></tr></thead><tbody id="previewRows"></tbody></table></div><div class="button-row"><button class="primary-btn" id="confirmImport">Import valid rows</button><button class="secondary-btn" id="cancelImport">Cancel preview</button></div></div>
+ <div class="panel"><h2>Test data controls</h2><p class="muted tiny">These controls are for dummy/testing records only. Account numbers beginning TEST or records imported as test batches are treated as test data.</p><div class="button-row"><button class="secondary-btn" id="deleteTestData">Delete test data</button><button class="danger-btn" id="deleteLastBatch">Delete last imported batch</button></div></div>
 </section>
 <section class="view" id="reportsView">
  <div class="page-heading"><p class="eyebrow">PORTFOLIO INSIGHTS</p><h1>Reports</h1><p class="muted">Filter records and export a spreadsheet or printable report.</p></div>
@@ -56,7 +57,7 @@
 </section>
 <section class="view" id="aboutView">
  <div class="page-heading"><p class="eyebrow">APPLICATION</p><h1>About</h1></div>
- <div class="about-card"><div class="about-logo">SK</div><h2>SK Recovery Pro</h2><p>Banking Recovery Management System</p><div class="about-line"></div><p class="muted">Created by</p><h3>Sahid Saiyad</h3><span class="pill">Version 1.1</span></div>
+ <div class="about-card"><div class="about-logo">SK</div><h2>SK Recovery Pro</h2><p>Banking Recovery Management System</p><div class="about-line"></div><p class="muted">Created by</p><h3>Sahid Saiyad</h3><span class="pill">Version 1.2</span></div>
  <div class="notice warning"><b>Important security limitation</b><p>This is a client-side prototype, not a bank-certified system. Browser local storage is not encrypted or access-controlled to banking standards. Do not enter real customer information. Written bank IT/security approval and a professional security review are required before real deployment.</p></div>
  <div class="panel"><h2>Local data controls</h2><p class="muted tiny">Records stay in this browser on this device. Clearing browser data may erase them. This is not a secure backup.</p><div class="button-row"><button class="secondary-btn" id="exportBackup">Export local backup</button><button class="danger-btn" id="deleteAll">Delete all local records</button></div></div>
  <p class="muted tiny center">SK Recovery Pro · Created by Sahid Saiyad</p>
@@ -90,5 +91,7 @@
  <h3>Record a payment</h3><form id="paymentForm" class="form-grid"><label>Payment amount (₹)<input id="paymentAmount" type="number" min="0.01" step="0.01" required></label><label>Payment date<input id="paymentDate" type="date" required></label><button class="secondary-btn full span-2" type="submit">Save payment & update balance</button></form><div id="paymentHistory"></div>
 </dialog>
 <div id="toast" role="status" class="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="./app.js"></script>
 </body></html>

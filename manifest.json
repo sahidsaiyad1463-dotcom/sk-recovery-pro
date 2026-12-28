@@ -2,7 +2,7 @@
   "id": "./",
   "name": "SK Recovery Pro",
   "short_name": "SK Recovery",
-  "description": "Recovery Management System prototype v1.1",
+  "description": "Recovery Management System prototype v1.2",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
